@@ -34,7 +34,7 @@ If any of these fail, the Git commit is aborted.
 
 ## Pull Requests
 
-If an PR is created against the branches specified in the repo's `.releaserc.json` file (i.e. `master`, `next`, `next-major`, `beta`, `alpha`), Travis CI will be triggered.
+If an PR is created wit any of the branches specified in the repo's `.releaserc.json` file (i.e. `master`, `next`, `next-major`, `beta`, `alpha`, `2.0.1`) as its destination, Travis CI will be triggered on the PR's source branch.
 
 This will create a virtual environment within Travis's servers, which will run all lint and tests scripts inside it. On Travis dashboard, this will be indicated as a job named `test`.
 
@@ -44,12 +44,28 @@ Currently, a PR cannot also be merged without code review approval from any of t
 
 A PR will and should never initiate releases.
 
-## Merging
+## Merging Pull Requests
 
-Once a PR is successfully merged into any of the major branches specified in `.releaserc.json`, both Travis CI & CD will be triggered.
+Once a PR is successfully merged into any of the major branches specified in `.releaserc.json`, both Travis CI & CD will be triggered on that branch.
 
 Same as described above, it will trigger a job named `test`.
 
 In addition, if the `test` job succeeds, it will trigger a job named `release`.
 
-The `release` job also creates a new virtual environment that will initiate `yarn release`, which essentially uses a tool called `semantic-release` to deploy the library into NPM 
+The `release` job also creates a new virtual environment that will initiate `yarn release`, which essentially uses a tool called `semantic-release` to deploy the library into [NPM](https://www.npmjs.com/).
+
+The release version will be tagged according to the Git commit (as formatted with Conventional Commits discussed above, which in turn follows [Semantic Versioning](https://semver.org/)) and which branch the pipeline is currently on.
+
+For example, a merge into `alpha` will trigger an alpha release. 
+
+`alpha` and `beta` branches don't trigger semantic versioning.
+
+A merge into `master` will trigger semantic versioning: a major release (i.e. from `2.x.x` to `3.0.0`). A "feature" commit will trigger a minor release (i.e. from `2.0.0` to `2.1.0`). And a "fix" commit will trigger a patch release (i.e. from `2.0.0` to `2.0.1`).
+
+If you wish to change the behavior of the releases, you may do so inside `.releaserc.json`. Please refer to Semantic Release's documentation for further information.
+
+Lastly, Semantic Release will also add a full log of the release to https://github.com/NoStackApp/no-stack/releases.
+
+### Notes
+
+Once `alpha` is ready for beta testing, it is best to create a PR and merge the whole branch directly into `beta`. And when `beta` is ready for production, create a PR and merge it directly into `master`. Making sure, of course, that all CI/CD pipelines are passing at every stage.
