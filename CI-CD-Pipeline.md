@@ -38,7 +38,9 @@ If an PR is created wit any of the branches specified in the repo's `.releaserc.
 
 This will create a virtual environment within Travis's servers, which will run all lint and tests scripts inside it. On Travis dashboard, this will be indicated as a job named `test`.
 
-If the job fails (i.e. any lint or test script fails), it will block merging of the PR, unless overridden by an admin. This is to ensure that no bugs get integrated to any of the project's major branches.
+If the job fails (i.e. any lint or test script fails), it will block merging of the PR, unless overridden by an admin or any succeeding commit makes the job succeed. This is to ensure that no bugs get integrated to any of the project's major branches.
+
+Any succeeding commit pushed into the PR's source branch will trigger Travis CI. Thus, commits can be continually pushed into the branch until the Travis CI job succeeds.
 
 Currently, a PR cannot also be merged without code review approval from any of the admins, even if all of Travis's jobs succeed.
 
