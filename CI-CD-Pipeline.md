@@ -64,9 +64,9 @@ For example, a merge into `alpha` will trigger an alpha release.
 
 A merge into `master` will trigger semantic versioning: a major release (i.e. from `2.x.x` to `3.0.0`). A "feature" commit will trigger a minor release (i.e. from `2.0.0` to `2.1.0`). And a "fix" commit will trigger a patch release (i.e. from `2.0.0` to `2.0.1`).
 
-If you wish to change the behavior of the releases, you may do so inside `.releaserc.json`. Please refer to Semantic Release's documentation for further information.
+If you wish to change the behavior of the releases, you may do so inside `.releaserc.json`. Please refer to [`semantic-release`'s documentation](https://semantic-release.gitbook.io/semantic-release/) for further information.
 
-Lastly, Semantic Release will also add a full log of the release to https://github.com/NoStackApp/no-stack/releases.
+Lastly, `semantic-release` will also add a full log of the release to https://github.com/NoStackApp/no-stack/releases.
 
 ### Notes
 
