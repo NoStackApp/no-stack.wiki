@@ -1,0 +1,55 @@
+This repository is fully set-up for Continuous Integration and Deployment from local development all the way to release to NPM.
+
+# Local Development
+
+## Manual Code Quality Assurance
+
+Code quality is maintained with linting and testing tools (`eslint`, `stylelint` & `jest`).
+
+Available lint/test scripts:
+
+```bash
+# lint/fix TypeScript, JavaScript, & JSON files
+yarn lint
+yarn lint:fix
+
+# lint CSS files
+yarn lint:css
+
+# run tests
+yarn test
+yarn test:watch
+```
+
+## Automated Code Quality Assurance via Git Hooks
+
+Using tools like `husky`, `lint-staged`, `commitlint` & `commitizen`, an automated pipeline is **always** triggered whenever a developer initiates a `git commit`.
+
+Aside from running lint and tests **ONLY** on the staged files, this pipeline will also lint the commit message itself, to make sure it follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). To ease the burden on the developer, the CLI will guide her towards building a compliant commit message.
+
+If any of these fail, the Git commit is aborted.
+
+
+# Travis CI/CD Pipeline
+
+## Pull Requests
+
+If an PR is created against the branches specified in the repo's `.releaserc.json` file (i.e. `master`, `next`, `next-major`, `beta`, `alpha`), Travis CI will be triggered.
+
+This will create a virtual environment within Travis's servers, which will run all lint and tests scripts inside it. On Travis dashboard, this will be indicated as a job named `test`.
+
+If the job fails (i.e. any lint or test script fails), it will block merging of the PR, unless overridden by an admin. This is to ensure that no bugs get integrated to any of the project's major branches.
+
+Currently, a PR cannot also be merged without code review approval from any of the admins, even if all of Travis's jobs succeed.
+
+A PR will and should never initiate releases.
+
+## Merging
+
+Once a PR is successfully merged into any of the major branches specified in `.releaserc.json`, both Travis CI & CD will be triggered.
+
+Same as described above, it will trigger a job named `test`.
+
+In addition, if the `test` job succeeds, it will trigger a job named `release`.
+
+The `release` job also creates a new virtual environment that will initiate `yarn release`, which essentially uses a tool called `semantic-release` to deploy the library into NPM 
