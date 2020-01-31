@@ -54,6 +54,8 @@ In addition, if the `test` job succeeds, it will trigger a job named `release`.
 
 The `release` job also creates a new virtual environment that will initiate `yarn release`, which essentially uses a tool called `semantic-release` to deploy the library into [NPM](https://www.npmjs.com/).
 
+(If either `test` or `release` fail, the current version will not be released.)
+
 The release version will be tagged according to the Git commit (as formatted with Conventional Commits discussed above, which in turn follows [Semantic Versioning](https://semver.org/)) and which branch the pipeline is currently on.
 
 For example, a merge into `alpha` will trigger an alpha release. 
